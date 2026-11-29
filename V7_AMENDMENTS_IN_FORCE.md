@@ -8,14 +8,21 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 | V7_AMENDMENT_004_CONDITIONAL_IDEAS_AND_TOP5.md | Conditional-Transition ideas (Rules 24, 32), pullback ideas inside a clean Daily trend, up to 5 ranked ideas, no cluster cap, tools advisory (WAIT, UNCLEAR and missing-record flags do not remove an idea that meets Rules 24-35), AI sessions may draft and the owner imports | In force (12 Nov 2026) |
 | V7_AMENDMENT_005_BREAKOUT_STOP_RULE_B.md | Stop beyond the origin-candle extreme or swept level, target from a sourced liquidity pool, when the range target is consumed | In force (14 Nov 2026), retrospective record |
 | V7_RULE_AMENDMENTS_2026-10-28.md | BLOCK / DISCLOSE / INFO severity model, FALLBACK framework where ABC is absent, zones are context only, trigger is separate from ABC confirmation | In force (28 Oct 2026) |
+| V7_AMENDMENT_008_SINGLE_TRADE_BUILDER.md | Trade construction is the only builder of entry, stop and targets (D1-D4, D2a, D3a) | In force (29 Nov 2026). D1-D4 approved 26 Nov 2026, D2a and D3a approved 29 Nov 2026; engine change merged (a6689d5) |
 
 ## Not in force
 - `V8_AMENDMENT_001` (ABC primary, QMR diagnostic): DRAFT v0.8, NOT APPROVED. Its proposed guard (READY is not executable without ABC reaction confirmation and validated armed levels) must not gate whether an idea is published.
 - `V7_AMENDMENT_007` (C is the rejection from the nearest FVG, IFVG or order block): DRAFT, NOT APPROVED. It takes effect only after owner approval and after the engine change that implements it merges.
+- `V7_AMENDMENT_009` (web engine alignment with the Range Sweep ABC indicator, MT5): six decisions APPROVED 29 Nov 2026, NOT IMPLEMENTED. It takes effect only after the engine change that implements it merges. Open points A-D are listed in the file.
+- `V7_AMENDMENT_001` (ABC primary, QMR diagnostic) and `V7_AMENDMENT_002` (COT ranking, fallback POI, cache freshness): status not recorded (owner, 29 Nov 2026). Treat both as not in force until the owner records a status.
 
-## Current documents (repo root on 20261123)
+## Not used
+- Number 006: no document has ever existed under this number.
+
+## Current documents (repo root on 20261130)
 - CLARIFICATION_approved_status_comp_access.md
 - CURRENT_STATE_AND_PRIORITY_OPEN_ITEMS_2026-09-22.md
+- CURRENT_STATE_AND_PRIORITY_OPEN_ITEMS_2026-10-24.md
 - DAILY_UPDATE_TEMPLATE_v4.md
 - DEVELOPMENT_DIRECTIVE_AUTOMATED_MACRO_EVIDENCE_V7.md
 - EDITORIAL_STANDARD_v1_1.md
@@ -23,6 +30,7 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 - EVIDENCE_PACKET_CONTRACT_V1.md
 - EVIDENCE_SOURCE_REGISTRY_V1.md
 - HANDOVER_2026-09-12_PROJECT_STATE.md
+- HANDOVER_20261129.md
 - HipMarvinFX_Generation_Prompts_v7_1.md
 - HipMarvinFX_Implementation_Directive.md
 - HipMarvinFX_Roadmap_and_Handover_v6.2.md
@@ -46,22 +54,33 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 - SHIFT_HANDOVER_2026-09-01_YahooEvidenceAdapter.md
 - STANDING_PROTOCOL_v7.md
 - START_HERE_IMPLEMENTATION_DIRECTIVE_2026-09-03.md
+- SWEEP_SETUPS_SPEC_V1_DRAFT.md
 - TEAM_REFERENCE_2026-09-12.md
 - V6_WEBSITE_INTEGRATION.md
 - V7_2_TIME_REACTIVITY_ABC_IMPLEMENTATION_DIRECTIVE_2026-09-11.md
+- V7_AMENDMENT_001_ABC_PRIMARY_QMR_DIAGNOSTIC.md
+- V7_AMENDMENT_002_COT_RANKING_FALLBACK_POI_CACHE_FRESHNESS.md
 - V7_AMENDMENT_003_DAILY_ZONE_LIVE_PRICE.md
 - V7_AMENDMENT_004_CONDITIONAL_IDEAS_AND_TOP5.md
 - V7_AMENDMENT_005_BREAKOUT_STOP_RULE_B.md
+- V7_AMENDMENT_007_C_REJECTION_FROM_ZONE.md
+- V7_AMENDMENT_008_SINGLE_TRADE_BUILDER.md
+- V7_AMENDMENT_009_ENGINE_ALIGNMENT_MT5.md
+- V7_AMENDMENTS_IN_FORCE.md
 - V7_EVIDENCE_ARCHITECTURE_AND_IMPLEMENTATION_DIRECTIVE.md
 - V7_INTEGRATION_BOUNDARY_LIFT.md
 - V7_QMR_HTF_MASTER_IMPLEMENTATION_BRIEF.md
 - V7_RULE_AMENDMENTS_2026-10-28.md
+- V8_AMENDMENT_001_ABC_PRIMARY_QMR_DIAGNOSTIC.md
 - VERIFICATION_five_flagged_items.md
 - WEBSITE_PAGE_SCHEMA_v6.md
 - WEBSITE_PARSER_CONTRACT_v6.md
 - WEBSITE_TEAM_TRANSFER_NOTE_V6.md
-- WEEKLY_DAILY_WEEK_END_WORKFLOW_DIRECTIVE.md
-- WEEKLY_RESEARCH_TEMPLATE_v5_1.md
 - WEEK_END_REVIEW_TEMPLATE_v1.md
+- WEEKLY_DAILY_WEEK_END_WORKFLOW_DIRECTIVE.md
+- WEEKLY_OPERATING_RUNBOOK.md
+- WEEKLY_RESEARCH_TEMPLATE_v5_1.md
+- WORKFLOW_EXECUTION_CONTRACT.json
+- WORKFLOW_EXECUTION_REPORT.schema.json
 
 Everything under _archive/ is historical. See _archive/superseded-20261123/MANIFEST.md.
