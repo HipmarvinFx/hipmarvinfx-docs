@@ -22,10 +22,10 @@ Read this before starting work. Finish open Week 49 tasks first (owner, 4 Dec 20
 | Item | State |
 |---|---|
 | `V7_AMENDMENT_010_PLAIN_LANGUAGE_DRAFT.md` with `WEEKLY_RESEARCH_TEMPLATE_v5_2_DRAFT.md` | Drafting approved ("approve plain-language v5.2"). Text not yet approved; no test import. Keep using v5.1 until in force |
-| `THREE_SECTION_TRADE_IDEAS_SPEC_V1_DRAFT.md` | Three sections and two choices approved; spec text and open points not approved; not built |
+| `THREE_SECTION_TRADE_IDEAS_SPEC_V1_DRAFT.md` | Three sections and five choices approved (4 Dec); remaining spec text not approved; not built |
 | Triggered setups stay visible | APPROVED 4 Dec 2026 ("I approve"); NOT IMPLEMENTED. Rule below |
 | Web ABC engine mirroring the MT5 indicator | Port on code branch `feat/abc-v39-port-20261202` (`b5db08a`), untested; that branch's indicator says 4.00, owner's latest is 4.02 |
-| Wording rules for published text | Code branch `feat/reader-language-rules-20261204`; not wired into any import, route or database path |
+| Wording rules for published text | On code main (`lib/publishing/reader-language.ts`); not wired into any import, route or database path |
 | Admin redesign | Open; no specification |
 
 Approved persistence rule (from the 3 Dec 2026 status addendum):
