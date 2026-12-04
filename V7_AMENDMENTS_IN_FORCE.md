@@ -16,6 +16,26 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 - `V7_AMENDMENT_009` (web engine alignment with the Range Sweep ABC indicator, MT5): six decisions APPROVED 29 Nov 2026, NOT IMPLEMENTED. It takes effect only after the engine change that implements it merges. Open points A-D are listed in the file.
 - `V7_AMENDMENT_001` (ABC primary, QMR diagnostic) and `V7_AMENDMENT_002` (COT ranking, fallback POI, cache freshness): status not recorded (owner, 29 Nov 2026). Treat both as not in force until the owner records a status.
 
+## Recorded 4 Dec 2026, none of it in force or implemented
+Read this before starting work. Finish open Week 49 tasks first (owner, 4 Dec 2026).
+
+| Item | State |
+|---|---|
+| `V7_AMENDMENT_010_PLAIN_LANGUAGE_DRAFT.md` with `WEEKLY_RESEARCH_TEMPLATE_v5_2_DRAFT.md` | Drafting approved ("approve plain-language v5.2"). Text not yet approved; no test import. Keep using v5.1 until in force |
+| `THREE_SECTION_TRADE_IDEAS_SPEC_V1_DRAFT.md` | Three sections and five choices approved (4 Dec); remaining spec text not approved; not built |
+| Triggered setups stay visible | APPROVED 4 Dec 2026 ("I approve"); NOT IMPLEMENTED. Rule below |
+| Web ABC engine mirroring the MT5 indicator | Port on code branch `feat/abc-v39-port-20261202` (`b5db08a`), untested; that branch's indicator says 4.00, owner's latest is 4.02 |
+| Wording rules for published text | On code main (`lib/publishing/reader-language.ts`); not wired into any import, route or database path |
+| Admin redesign | Open; no specification |
+
+Approved persistence rule (from the 3 Dec 2026 status addendum):
+1. When C first forms, lock A, B, C, DRH, DRL, entry, stop, TP1, TP2.
+2. Before entry is touched, it ends on: a close beyond DRL, the stop level traded, or the target reached.
+3. After entry is touched, it ends only on: stop hit or TP2 hit.
+4. Age limit and auto filters do not apply to a locked setup.
+
+Buy is the mirror. To confirm at implementation: whether "the target" in point 2 means TP1 or TP2.
+
 ## Not used
 - Number 006: no document has ever existed under this number.
 
