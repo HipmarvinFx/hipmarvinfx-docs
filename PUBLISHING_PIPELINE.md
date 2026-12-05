@@ -1,4 +1,4 @@
-# HipMarvinFX — Publishing Pipeline v1.9
+# HipMarvinFX — Publishing Pipeline v1.10
 
 > **v1.9 — v6 Liquidity/Flow publication alignment.** For v6 research files, `WEBSITE_PARSER_CONTRACT_v6.md`, `WEBSITE_PAGE_SCHEMA_v6.md`, and `V6_WEBSITE_INTEGRATION.md` govern parser normalization and website presentation. This v6 contract supersedes the older Rule 21 zone-direction interpretation **for v6 inputs only**. Historical v5 research remains governed by the v5 rules and must not be retroactively reclassified.
 
@@ -33,6 +33,32 @@ These are presentation mappings, not new trading rules. The research file remain
 v5 files remain parseable. Missing v6 fields must be represented as `NOT_RECORDED` rather than inferred. Historical Premium/Discount flags must not be silently converted into v6 flow conclusions.
 
 ---
+
+Updates v1.10: adds one derived presentation element to Layer 1 and Layer 2 —
+the **Zone location marker** — resolving a threshold mismatch found while
+specifying the Dashboard redesign (`DASHBOARD_REDESIGN_SPEC_v1_0.md`). The
+Entry Quality rule below reads "Buying High" / "Selling Low" only at 80-100%
+/ 0-20% of the Daily Zone, while the Generation Prompts' Rule 21B (the
+research-file soft flag, `STANDING_PROTOCOL_v4.md` Rule 21) flags a Buy at
+60-100% and a Sell at 0-40%. A Buy at 70% would therefore carry a Rule 21B
+conflict in the research file yet read "Fair Value" on the Dashboard, so a
+risk warning could disappear in translation, which the Publication Fidelity
+Rule forbids. Resolution, decided by the owner on 5 December 2026: the Entry
+Quality bands are **unchanged**; the new marker (specified under the Entry
+Quality Derivation Rule) keeps the location visible for the 60-80% / 20-40%
+cases. It is derived from existing fields only, never changes Setup Quality,
+Entry Quality or Suggested Action, and adds no research-file field.
+**Reconciled with v1.9 (owner decision, 5 December 2026):** the marker has two
+wordings, chosen by whether the research file records the v6 Liquidity/Flow
+fields. Where they are recorded, the marker is a neutral location note, so
+v1.9's rule that the 20-day range is location, not a directional instruction,
+is not contradicted. Where they are not recorded (v5 and earlier files), the
+original caution wording applies, preserving the Rule 21B flag exactly as the
+research file raised it. The marker never reclassifies a historical flag into
+a v6 flow conclusion. Nothing else in this document changes. Made under the
+Editorial Standard (canonical revision, not reinterpretation). This draft was
+built on the repository's v1.9 text; the repository's own v1.8 and v1.9 content
+is carried over unchanged.
 
 Updates v1.8: resolves two genuine specification gaps surfaced while
 translating the Setup Quality Derivation Rule (Layer 1, v1.5) into code,
@@ -412,6 +438,43 @@ For conditional (dual-trigger) ideas, Entry Quality is stated once per
 triggered side, matching how Rule 21B already treats them individually. If
 Daily Zone itself is unavailable, Entry Quality is "Not Rated," independent
 of whatever Setup Quality shows.
+
+**Zone location marker (added v1.10)**
+
+A presentation element, not a rating. It exists so that a Rule 21B flag
+raised in the research file is never lost between the Research File and the
+reader, without contradicting the v1.9 rule that for v6 inputs the 20-day
+range is structural location, not a directional instruction. Derived from the
+same two inputs as Entry Quality (the idea's direction and its Daily Zone
+position %), with no new calculation source:
+
+| Idea | Marker shown when |
+|---|---|
+| Buy | Daily Zone position is 60% or higher |
+| Sell | Daily Zone position is 40% or lower |
+
+Wording depends on what the research file records:
+
+| Research file records | Marker wording | Example |
+|---|---|---|
+| v6 Liquidity/Flow fields (`liquidity_flow_regime`, `zone_flow_relationship`) | Neutral location note, shown beside the location/flow relationship | "Entry is in the upper part of the recent range." |
+| No v6 fields (`NOT_RECORDED`; v5 and earlier) | Caution wording | "Entry is in the upper part of the recent range for a buy." |
+
+- Public wording stays free of rule numbers (Stage 3). The neutral note
+  carries no caution tone and never implies the idea should be rejected,
+  consistent with v1.9. The caution wording is used only where the research
+  file itself could only raise a Rule 21B flag.
+- Shown on the Dashboard row and under "Main risks" on the Trade Page.
+- Independent of Setup Quality, Entry Quality and Suggested Action: it never
+  changes any of them. Where Entry Quality already reads Buying High /
+  Selling Low, the marker is shown as well and adds nothing new to the
+  reader's conclusion.
+- Historical Premium/Discount flags are never converted into v6 flow
+  conclusions (v1.9, Historical compatibility): a file without v6 fields keeps
+  the caution wording and is never given a flow reading it did not record.
+- For conditional (dual-trigger) ideas, evaluated once per triggered side.
+- If Daily Zone is unavailable, no marker is shown and Entry Quality is
+  "Not Rated", as above.
 
 **Suggested Action Derivation Rule**
 
