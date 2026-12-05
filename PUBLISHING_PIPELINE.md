@@ -1,4 +1,12 @@
-# HipMarvinFX — Publishing Pipeline v1.10
+# HipMarvinFX — Publishing Pipeline v1.11
+
+Updates v1.11: transcribes the in-force 28 October 2026 Zone amendment into
+the Entry Quality derivation. When structure is recorded, a with-trend idea
+at an adverse extreme reads "Extended, With Trend"; favourable extremes are
+endorsed only when the idea's own structure is with-trend. The prior Entry
+Quality bands remain the legacy behavior when structure is not supplied.
+This follows `V7_RULE_AMENDMENTS_2026-10-28.md` and
+`lib/derivation/tradeRatings.ts`; no trading rule is changed.
 
 > **v1.9 — v6 Liquidity/Flow publication alignment.** For v6 research files, `WEBSITE_PARSER_CONTRACT_v6.md`, `WEBSITE_PAGE_SCHEMA_v6.md`, and `V6_WEBSITE_INTEGRATION.md` govern parser normalization and website presentation. This v6 contract supersedes the older Rule 21 zone-direction interpretation **for v6 inputs only**. Historical v5 research remains governed by the v5 rules and must not be retroactively reclassified.
 
@@ -422,17 +430,47 @@ rather than by genuine signal. See v1.8 changelog.
 **Entry Quality Derivation Rule**
 
 Direct translation of Rule 21's Daily Zone label into reader language — no
-new calculation, same number, same source, same Rule 21B logic. **Computed
-independently of Setup Quality** — the fix for the Gold bug: a pair can be
+new calculation, same number, same source, same Rule 21B logic. For rows
+where `withTrendStructure` is undefined, retain the legacy table below.
+When structure is supplied, use the structure-aware conditions that follow.
+**Computed independently of Setup Quality** — the fix for the Gold bug: a pair can be
 Not Rated on Setup Quality while still carrying a real, chart-sourced Entry
-Quality read, since Daily Zone doesn't depend on COT or thesis alignment
-at all.
+Quality read. Entry Quality uses the Daily Zone and, when recorded, the
+idea's own structure; it does not depend on COT or thesis alignment.
+
+**Legacy Entry Quality table** (`withTrendStructure` is undefined):
 
 | Daily Zone (Rule 21) | Buy idea | Sell idea |
 |---|---|---|
 | Discount / Deep Discount (0–20%) | 🟢 Good Buying Area | 🔴 Selling Low |
 | Lower Equilibrium / Equilibrium / Mild Premium (20–80%) | 🟡 Fair Value | 🟡 Fair Value |
 | Premium / Deep Premium (80–100%) | 🔴 Buying High | 🟢 Good Selling Area |
+
+**Structure-aware Entry Quality** (when `withTrendStructure` is supplied):
+
+The v7 RULE AMENDMENTS (28 October 2026) make the 20-day zone contextual and
+require Entry Quality to consider the idea's own structure. In the adapter,
+`trend_alignment` maps to `withTrendStructure`: true only for with-trend
+alignment; false or null is not with-trend. A missing `withTrendStructure`
+(`undefined`) uses the legacy table above.
+
+| Structure | Direction and Daily Zone | Entry Quality |
+|---|---|---|
+| With-trend | Buy at 80–100%, or Sell at 0–20% | Extended, With Trend |
+| With-trend | Buy at 0–20% | Good Buying Area |
+| With-trend | Sell at 80–100% | Good Selling Area |
+| With-trend | Any other non-null percentage | Fair Value |
+| Not with-trend (false or null) | Buy at 80–100% | Buying High |
+| Not with-trend (false or null) | Sell at 0–20% | Selling Low |
+| Not with-trend (false or null) | Any other non-null percentage | Fair Value |
+| Any structure state | Daily Zone unavailable | Not Rated |
+
+These are the structure-aware conditions in
+`lib/derivation/tradeRatings.ts`: adverse extremes are Buy ≥80% and Sell ≤20%;
+favourable extremes are Buy ≤20% and Sell ≥80%. Percentages strictly between
+20% and 80% are Fair Value. A with-trend adverse extreme is labelled Extended, With Trend,
+not penalized as Buying High / Selling Low. Premium is not an automatic sell,
+and discount is not an automatic buy.
 
 For conditional (dual-trigger) ideas, Entry Quality is stated once per
 triggered side, matching how Rule 21B already treats them individually. If
@@ -484,9 +522,9 @@ translation-only boundary:
 
 | Suggested Action | Meaning | Triggered when |
 |---|---|---|
-| 🟢 Favorable | Strong idea, acceptable entry | Setup = Strong, Entry = Fair Value or Good Buying/Selling Area |
+| 🟢 Favorable | Strong idea, acceptable entry | Setup = Strong, Entry = Fair Value, Good Buying/Selling Area, or Extended, With Trend |
 | 🟡 Wait for Pullback | Strong idea, expensive entry | Setup = Strong, Entry = Buying High / Selling Low |
-| 👀 Watch | Worth monitoring, not ready | Setup = Mixed or Contrarian, Entry = Fair Value or Good Buying/Selling Area |
+| 👀 Watch | Worth monitoring, not ready | Setup = Mixed or Contrarian, Entry = Fair Value, Good Buying/Selling Area, or Extended, With Trend |
 | 🔴 High Risk | Several conflicting factors | Setup = Mixed or Contrarian, Entry = Buying High / Selling Low |
 | 🔴 Avoid | Weak overall setup | Setup = Weak (regardless of Entry) |
 | ⚪ Insufficient Data | Evidence incomplete | Setup = Not Rated, or Entry unavailable |
