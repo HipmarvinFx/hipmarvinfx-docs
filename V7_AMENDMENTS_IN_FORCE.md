@@ -9,6 +9,7 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 | V7_AMENDMENT_005_BREAKOUT_STOP_RULE_B.md | Stop beyond the origin-candle extreme or swept level, target from a sourced liquidity pool, when the range target is consumed | In force (14 Nov 2026), retrospective record |
 | V7_RULE_AMENDMENTS_2026-10-28.md | BLOCK / DISCLOSE / INFO severity model, FALLBACK framework where ABC is absent, zones are context only, trigger is separate from ABC confirmation | In force (28 Oct 2026) |
 | V7_AMENDMENT_008_SINGLE_TRADE_BUILDER.md | Trade construction is the only builder of entry, stop and targets (D1-D4, D2a, D3a) | In force (29 Nov 2026). D1-D4 approved 26 Nov 2026, D2a and D3a approved 29 Nov 2026; engine change merged (a6689d5) |
+| `V7_AMENDMENT_010_PLAIN_LANGUAGE.md` with `WEEKLY_RESEARCH_TEMPLATE_v5_2.md` | Plain-language published text: scenario branches, driver Analysis lines and idea Reasoning written for readers; the technical chain moves to INTERNAL NOTES | In force (7 Dec 2026, owner decision). Weekly research only; Daily Update and Week-End Review templates not covered yet. The first v5.2 file must pass the parser gate before import |
 
 ## Not in force
 - `V8_AMENDMENT_001` (ABC primary, QMR diagnostic): DRAFT v0.8, NOT APPROVED. Its proposed guard (READY is not executable without ABC reaction confirmation and validated armed levels) must not gate whether an idea is published.
@@ -21,7 +22,6 @@ Read this before starting work. Finish open Week 49 tasks first (owner, 4 Dec 20
 
 | Item | State |
 |---|---|
-| `V7_AMENDMENT_010_PLAIN_LANGUAGE_DRAFT.md` with `WEEKLY_RESEARCH_TEMPLATE_v5_2_DRAFT.md` | Drafting approved ("approve plain-language v5.2"). Text not yet approved; no test import. Keep using v5.1 until in force |
 | `THREE_SECTION_TRADE_IDEAS_SPEC_V1_DRAFT.md` | Three sections and five choices approved (4 Dec); remaining spec text not approved; not built |
 | Triggered setups stay visible | APPROVED 4 Dec 2026 ("I approve"); NOT IMPLEMENTED. Rule below |
 | Web ABC engine mirroring the MT5 indicator | Port on code branch `feat/abc-v39-port-20261202` (`b5db08a`), untested; that branch's indicator says 4.00, owner's latest is 4.02 |
@@ -86,6 +86,7 @@ Buy is the mirror. To confirm at implementation: whether "the target" in point 2
 - V7_AMENDMENT_007_C_REJECTION_FROM_ZONE.md
 - V7_AMENDMENT_008_SINGLE_TRADE_BUILDER.md
 - V7_AMENDMENT_009_ENGINE_ALIGNMENT_MT5.md
+- V7_AMENDMENT_010_PLAIN_LANGUAGE.md
 - V7_AMENDMENTS_IN_FORCE.md
 - V7_EVIDENCE_ARCHITECTURE_AND_IMPLEMENTATION_DIRECTIVE.md
 - V7_INTEGRATION_BOUNDARY_LIFT.md
@@ -99,7 +100,8 @@ Buy is the mirror. To confirm at implementation: whether "the target" in point 2
 - WEEK_END_REVIEW_TEMPLATE_v1.md
 - WEEKLY_DAILY_WEEK_END_WORKFLOW_DIRECTIVE.md
 - WEEKLY_OPERATING_RUNBOOK.md
-- WEEKLY_RESEARCH_TEMPLATE_v5_1.md
+- WEEKLY_RESEARCH_TEMPLATE_v5_1.md (superseded by v5_2 for weekly files from 7 Dec 2026)
+- WEEKLY_RESEARCH_TEMPLATE_v5_2.md
 - WORKFLOW_EXECUTION_CONTRACT.json
 - WORKFLOW_EXECUTION_REPORT.schema.json
 

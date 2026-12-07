@@ -1,6 +1,6 @@
 # V7 Amendment 010 - Plain language in published text
 
-**Status:** DRAFT. Not in force. The owner approved drafting on 2026-12-04 ("approve plain-language v5.2") and has not yet approved this text.
+**Status:** In force from 2026-12-07 (owner decision). Drafting was approved on 2026-12-04 ("approve plain-language v5.2").
 **Nature:** deliberate, versioned schema and editorial change (Rule 20). Standing Protocol rule text is not edited.
 
 ## Why
@@ -21,8 +21,8 @@ Rules 1-4, the Rule 21B, Rule 5 and Rule 26 disclosures (now in plain words), im
 Weekly research from the first file written after this amendment is in force. Daily Update and Week-End Review templates are not covered yet. Existing published rows are not rewritten by this amendment.
 
 ## Takes effect
-After the owner approves this text and one v5.2 file passes a test import.
+2026-12-07, by owner decision, in place of the earlier condition that one v5.2 file pass a test import first. The first v5.2 file must pass the parser gate before it is imported. If it fails, the importer-visible parts of this amendment are suspended until the parser or template is fixed, and v5.1 is used meanwhile.
 
 ## Not verified
-- No v5.2 file has been import-tested.
+- No v5.2 file has been import-tested. The first v5.2 file (Week 50) is the first test.
 - Whether any page shows the Import Status Note or the Sources line.
