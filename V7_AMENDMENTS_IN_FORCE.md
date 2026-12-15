@@ -16,6 +16,8 @@ Read this with the current Standing Protocol. Standing Protocol rule text is not
 - `V8_AMENDMENT_001` (ABC primary, QMR diagnostic): DRAFT v0.8, NOT APPROVED. Its proposed guard (READY is not executable without ABC reaction confirmation and validated armed levels) must not gate whether an idea is published.
 - `V7_AMENDMENT_007` (C is the rejection from the nearest FVG, IFVG or order block): DRAFT, NOT APPROVED. It takes effect only after owner approval and after the engine change that implements it merges.
 - `V7_AMENDMENT_009` (web engine alignment with the Range Sweep ABC indicator, MT5): six decisions APPROVED 29 Nov 2026, NOT IMPLEMENTED. It takes effect only after the engine change that implements it merges. Open points A-D are listed in the file.
+- `V7_AMENDMENT_011_SUPPLEMENTARY_MIDWEEK_RUN.md` (one supplementary run per active week, Monday to Wednesday, owner-imported, staleness disclosure): APPROVED 15 Dec 2026 (owner), NOT IMPLEMENTED. Takes effect when the importer change that attaches supplementary ideas to the active cycle merges. Until then a supplementary file may be drafted and validated but must not be imported.
+- `V7_AMENDMENT_012_ZONE_CHECK_SEVERITY.md` (zone gap 5/15 points: allowed, DISCLOSE, BLOCK; Daily Zone is never entryLoc; BLOCK and DISCLOSE feed the repair queue): APPROVED 15 Dec 2026 (owner), NOT IMPLEMENTED. Takes effect when the gate change merges.
 - `V7_AMENDMENT_001` (ABC primary, QMR diagnostic) and `V7_AMENDMENT_002` (COT ranking, fallback POI, cache freshness): status not recorded (owner, 29 Nov 2026). Treat both as not in force until the owner records a status.
 
 ## Recorded 4 Dec 2026, none of it in force or implemented

@@ -1,5 +1,15 @@
 # HipMarvinFX — Developer Onboarding: START HERE
 
+## Read this before any work: amendments in force
+
+The Standing Protocol text is not edited by amendments (Rule 20). Every amendment is its own file, and `V7_AMENDMENTS_IN_FORCE.md` is the index of which ones apply. Read it together with the current Standing Protocol before drafting, editing, importing or changing code.
+
+- A rule or amendment that is not listed there as "In force" is not in force. Drafts and "NOT APPROVED" items must not gate or change anything.
+- "Approved, not implemented" means the owner approved it but the code or importer change has not merged. Follow the wording of the amendment, and do not assume the software already enforces it.
+- The owner approves policy. An AI session may draft, recommend and prepare changes, and the owner imports and merges (Amendment 004).
+- If you were given a copy of these documents rather than the repo, check the index file date against `origin/main` first. Copies go stale.
+
+
 ## PURPOSE
 
 This file is the starting order for any developer joining after an expired or interrupted development session.
