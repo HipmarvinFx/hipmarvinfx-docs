@@ -12,3 +12,15 @@
 5. Repair loop: every BLOCK and DISCLOSE result becomes a repair-queue item with the engine live zone as the suggested correction. The repair tool proposes and the owner approves; it never edits a research file or a stored row on its own. Rule 21B stays a soft flag.
 6. Implementation: one ZONE_TOLERANCE_POINTS constant (today defined in two places) plus a constant for the 15-point limit; the Rule 21 window is the 20 trading days back from the most recent Friday, not slice(-20) of a series with missing bars; missing daily bars are reported, not skipped.
 7. Week 51 check: USD/CHF 202 vs live 90.9 is BLOCK, CHF/JPY -25 vs 16.1 is BLOCK, GBP/USD 10 vs about 6 is ALLOWED. The corrected values would all have been ALLOWED.
+
+
+## Revision 1 (19 Dec 2026; owner-approved 17 Dec 2026)
+
+Code for this revision is merged in hipmarvinfx #71, #72 and #74.
+
+1. **Zone re-check on PATCH.** Every PATCH to /api/trade-ideas that carries a zone value runs the stored-vs-live zone check when the STORED status is Waiting or unrecognised. Triggered, active, TP1 hit and all finished statuses are exempt. The gate reads the stored status, not the status in the request body.
+2. **Published sentence.** When the check fires, the published analysis carries this sentence, replacing any earlier copy so it is never duplicated: "Price has moved since this idea was written. Its position in the recent 20-day range was X% when written and Y% when it was published." Readings outside 0 to 100 use below-the-range or above-the-range wording (see lib/integrity/zone-sentence).
+3. **Internal detail.** The exact "stored X% vs live Y%" text is shown only in the admin message and the import summary, never in published analysis.
+4. **Rule 5 surface (Option 1).** The admin message and the import summary are the surface for zone disclosures. No new table and no stored repair queue.
+5. **Unchanged.** The stored-vs-live zone check in data-integrity.ts remains a hard BLOCK.
+6. **Supersession.** Revision 1 supersedes the Reasoning text in Rule 2 ("Zone note: stored X% vs live Y%", now internal only, see item 3) and the repair-queue item in Rule 5 (the admin message and the import summary are the surface, see item 4). The gap tolerances and the hard BLOCK above 15 points are unchanged.
