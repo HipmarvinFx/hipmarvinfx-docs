@@ -23,3 +23,4 @@ Code for this revision is merged in hipmarvinfx #71, #72 and #74.
 3. **Internal detail.** The exact "stored X% vs live Y%" text is shown only in the admin message and the import summary, never in published analysis.
 4. **Rule 5 surface (Option 1).** The admin message and the import summary are the surface for zone disclosures. No new table and no stored repair queue.
 5. **Unchanged.** The stored-vs-live zone check in data-integrity.ts remains a hard BLOCK.
+6. **Supersession.** Revision 1 supersedes the Reasoning text in Rule 2 ("Zone note: stored X% vs live Y%", now internal only, see item 3) and the repair-queue item in Rule 5 (the admin message and the import summary are the surface, see item 4). The gap tolerances and the hard BLOCK above 15 points are unchanged.
