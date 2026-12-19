@@ -1,6 +1,6 @@
 # V7 Amendment 012 - Zone check severity and Daily Zone measure
 
-**Status:** APPROVED 15 Dec 2026 (owner decision). NOT IMPLEMENTED. It takes effect when the gate change merges. It resolves the Phase 5 note in Amendment 003 by keeping Option A: the Daily Zone field is recorded at the live price and the gate compares it with the live zone.
+**Status:** APPROVED 15 Dec 2026 (owner decision). IMPLEMENTED 19 Dec 2026 in hipmarvinfx #71, #72, #74 and #78, except Rule 6 missing-bar reporting (see Implementation record). It resolves the Phase 5 note in Amendment 003 by keeping Option A: the Daily Zone field is recorded at the live price and the gate compares it with the live zone.
 
 **Reason:** Week 51. The three published Daily Zone readings (202%, -25%, 10%) equal the engine entry-location figures (entryLoc 201.7%, -25%, 10.1%), not the Rule 21 20-day zone; this is an inference from the engine output, not a confirmed cause. The gate blocked USD/CHF and CHF/JPY correctly, but one hard BLOCK for every gap treats a feed difference like a wrong-measure error, and the blocked ideas were stale before they could be repaired.
 
@@ -24,3 +24,14 @@ Code for this revision is merged in hipmarvinfx #71, #72 and #74.
 4. **Rule 5 surface (Option 1).** The admin message and the import summary are the surface for zone disclosures. No new table and no stored repair queue.
 5. **Unchanged.** The stored-vs-live zone check in data-integrity.ts remains a hard BLOCK.
 6. **Supersession.** Revision 1 supersedes the Reasoning text in Rule 2 ("Zone note: stored X% vs live Y%", now internal only, see item 3) and the repair-queue item in Rule 5 (the admin message and the import summary are the surface, see item 4). The gap tolerances and the hard BLOCK above 15 points are unchanged.
+
+7. **Rule 21B.** Unchanged by this amendment. It stays a soft flag (see Amendment 003, item 3) and is judged separately from the stored-vs-live zone gap.
+
+
+## Implementation record (19 Dec 2026)
+
+- Rules 1-3 and Revision 1 items 1-4 (gate severity, PATCH re-check, published sentence, internal detail, admin message and import summary as the surface): hipmarvinfx #71, #72 and #74. This record does not split the work between the three PRs.
+- Rule 6, 20-day window: the window is anchored to the most recent Friday, hipmarvinfx #78 (production deploy confirmed 19 Dec 2026).
+- Rule 6, constants: one ZONE_TOLERANCE_POINTS, defined in lib/integrity/data-integrity.ts and imported by idea-check.ts, plus ZONE_DISCLOSE_LIMIT_POINTS for the 15-point limit.
+- Rule 4, readings above 100 or below 0: not clamped. Pinned by lib/integrity/idea-check.rule4.test.ts (hipmarvinfx #79). An edge clamp was considered and dropped (owner decision A, 19 Dec 2026).
+- Not implemented: Rule 6 missing daily bars reported, not skipped. It needs a session calendar. The gap is stated in the #78 description. Follow-up item.
