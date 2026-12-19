@@ -30,7 +30,8 @@ Code for this revision is merged in hipmarvinfx #71, #72 and #74.
 
 ## Implementation record (19 Dec 2026)
 
-- Rules 1-3, 5 and 6 (gate severity, PATCH re-check, published sentence, internal detail, admin message and import summary as the surface): hipmarvinfx #71, #72 and #74.
+- Rules 1-3 and Revision 1 items 1-4 (gate severity, PATCH re-check, published sentence, internal detail, admin message and import summary as the surface): hipmarvinfx #71, #72 and #74. This record does not split the work between the three PRs.
 - Rule 6, 20-day window: the window is anchored to the most recent Friday, hipmarvinfx #78 (production deploy confirmed 19 Dec 2026).
+- Rule 6, constants: one ZONE_TOLERANCE_POINTS, defined in lib/integrity/data-integrity.ts and imported by idea-check.ts, plus ZONE_DISCLOSE_LIMIT_POINTS for the 15-point limit.
 - Rule 4, readings above 100 or below 0: not clamped. Pinned by lib/integrity/idea-check.rule4.test.ts (hipmarvinfx #79). An edge clamp was considered and dropped (owner decision A, 19 Dec 2026).
 - Not implemented: Rule 6 missing daily bars reported, not skipped. It needs a session calendar. The gap is stated in the #78 description. Follow-up item.
